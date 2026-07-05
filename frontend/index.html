@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradebook — Student Grade Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Term Record &middot; Academic Year 2026</p>
+      <h1>Gradebook</h1>
+      <p class="tagline">A running ledger of every student, every subject, every score.</p>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ============ HERO / CLASS SUMMARY ============ -->
+    <section class="hero" id="summary-section" aria-label="Class summary">
+      <div class="hero-stamp">
+        <div class="stamp-circle-wrap" aria-hidden="true">
+          <svg class="stamp-circle" viewBox="0 0 220 140">
+            <path d="M 24 70 C 18 28, 60 10, 110 9 C 168 8, 206 26, 210 64 C 214 104, 174 130, 112 131 C 52 132, 16 110, 24 70 Z" />
+          </svg>
+        </div>
+        <span class="stamp-label">Class average</span>
+        <span class="stamp-number" id="class-average">—</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Students enrolled</span>
+          <span class="stat-value" id="total-students">0</span>
+        </div>
+        <div class="stat-card stat-high">
+          <span class="stat-label">Highest score</span>
+          <span class="stat-value" id="highest-score">—</span>
+          <span class="stat-sub" id="highest-detail">no scores yet</span>
+        </div>
+        <div class="stat-card stat-low">
+          <span class="stat-label">Lowest score</span>
+          <span class="stat-value" id="lowest-score">—</span>
+          <span class="stat-sub" id="lowest-detail">no scores yet</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner" role="status" hidden></div>
+
+    <!-- ============ BODY: FORMS + LEDGER ============ -->
+    <section class="workspace">
+
+      <div class="panel forms-panel">
+        <div class="paper-card">
+          <h2>Enrol a student</h2>
+          <form id="add-student-form">
+            <label for="student-name">Full name</label>
+            <input type="text" id="student-name" name="name" placeholder="e.g. Asha Menon" required>
+
+            <label for="student-roll">Roll number</label>
+            <input type="text" id="student-roll" name="rollNumber" placeholder="e.g. CS104" required>
+
+            <button type="submit" class="btn btn-primary">Add student</button>
+          </form>
+        </div>
+
+        <div class="paper-card">
+          <h2>Record a score</h2>
+          <form id="add-score-form">
+            <label for="score-student">Student</label>
+            <select id="score-student" name="studentId" required>
+              <option value="" disabled selected>Choose a student…</option>
+            </select>
+
+            <label for="score-subject">Subject</label>
+            <input type="text" id="score-subject" name="subject" placeholder="e.g. Mathematics" required>
+
+            <label for="score-value">Score (0–100)</label>
+            <input type="number" id="score-value" name="score" min="0" max="100" step="0.5" placeholder="e.g. 88" required>
+
+            <button type="submit" class="btn btn-accent">Record score</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel ledger-panel">
+        <div class="ledger-head">
+          <h2>Class ledger</h2>
+          <button id="refresh-btn" class="btn btn-ghost" type="button">Refresh</button>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th class="col-roll">Roll no.</th>
+                <th class="col-name">Name</th>
+                <th class="col-scores">Scores</th>
+                <th class="col-num">Average</th>
+                <th class="col-num">High</th>
+                <th class="col-num">Low</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+              <!-- rows injected by script.js -->
+            </tbody>
+          </table>
+          <p class="empty-state" id="empty-state" hidden>No students yet — enrol your first student to start the ledger.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Student Grade Tracker &middot; Java backend (HttpServer + JDBC) &middot; PostgreSQL &middot; CodeAlpha internship project</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
